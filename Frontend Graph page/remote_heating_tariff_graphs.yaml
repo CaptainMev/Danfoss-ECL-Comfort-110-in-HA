@@ -1,0 +1,163 @@
+# ApexCharts Card Configuration for T1 Temperatur IN
+type: custom:apexcharts-card
+experimental:
+  color_threshold: true
+  brush: true
+header:
+  show: true
+  title: T1 Temperatur IN
+  show_states: true
+  colorize_states: false
+apex_config:
+  legend:
+    show: true
+    floating: true
+  grid:
+    strokeDashArray: 0
+    borderColor: rgb(52,52,52)
+  xaxis:
+    axisBorder:
+      show: false
+      color: rgb(52,52,52)
+    tickAmount: 1
+    axisTicks:
+      show: false
+    labels:
+      style:
+        colors: rgb(128,128,128)
+  yaxis:
+    decimalsInFloat: 0
+    min: 0
+    tickAmount: 5
+    labels:
+      style:
+        colors: rgb(128,128,128)
+all_series_config:
+  type: area
+  curve: smooth
+  stroke_width: 0.5
+  group_by:
+    func: avg
+    duration: 5min
+  color_threshold:
+    - value: 0
+      color: rgb(76,153,0)
+      opacity: 0.2
+    - value: 1000
+      color: rgb(76,153,0)
+      opacity: 0.2
+series:
+  - entity: sensor.hotwater_t1_temperature
+    name: T1 Temperatur IN (°C)
+    color: rgb(76,153,0)
+    float_precision: 2
+
+
+# ApexCharts Card Configuration for T2 Temperatur RETUR
+type: custom:apexcharts-card
+experimental:
+  color_threshold: true
+  brush: true
+header:
+  show: true
+  title: T2 Temperatur RETUR
+  show_states: true
+  colorize_states: false
+apex_config:
+  legend:
+    show: false
+    floating: true
+  grid:
+    strokeDashArray: 0
+    borderColor: rgb(52,52,52)
+  xaxis:
+    axisBorder:
+      show: false
+      color: rgb(52,52,52)
+    tickAmount: 1
+    axisTicks:
+      show: false
+    labels:
+      style:
+        colors: rgb(128,128,128)
+  yaxis:
+    decimalsInFloat: 0
+    min: 0
+    tickAmount: 5
+    labels:
+      style:
+        colors: rgb(128,128,128)
+all_series_config:
+  type: area
+  curve: smooth
+  stroke_width: 0.5
+  group_by:
+    func: avg
+    duration: 5min
+  color_threshold:
+    - value: 0
+      color: rgb(76,0,153)
+      opacity: 0.2
+    - value: 1000
+      color: rgb(76,0,153)
+      opacity: 0.2
+series:
+  - entity: sensor.hotwater_t2_temperature
+    name: T2 Temperatur RETUR (°C)
+    color: rgb(76,0,153)
+    float_precision: 2
+
+
+# ApexCharts Card Configuration for T12 Temperatur DIFF
+type: custom:apexcharts-card
+experimental:
+  color_threshold: true
+  brush: true
+header:
+  show: true
+  title: T12 Temperatur DIFF
+  show_states: true
+  colorize_states: false
+apex_config:
+  legend:
+    show: false
+    floating: true
+  grid:
+    strokeDashArray: 0
+    borderColor: rgb(52,52,52)
+  xaxis:
+    axisBorder:
+      show: false
+      color: rgb(52,52,52)
+    tickAmount: 1
+    axisTicks:
+      show: false
+    labels:
+      style:
+        colors: rgb(128,128,128)
+  yaxis:
+    decimalsInFloat: 0
+    min: 0
+    tickAmount: 5
+    labels:
+      style:
+        colors: rgb(128,128,128)
+all_series_config:
+  type: area
+  curve: smooth
+  stroke_width: 0.5
+  group_by:
+    func: avg
+    duration: 5min
+  color_threshold:
+    - value: 0
+      color: rgb(204,0,204)
+      opacity: 0.2
+    - value: 1000
+      opacity: 0.2
+      color: rgb(204,0,204)
+series:
+  - entity: sensor.hotwater_t12_temp_diff
+    name: T12 Temperatur DIFF (°C)
+    color: rgb(204,0,204)
+    float_precision: 2

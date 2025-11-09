@@ -1,0 +1,44 @@
+#/config/custom_templates/ecl110_template.yaml
+    sensors:
+        ecl110_aktiv_effekt:
+            unique_id: ecl110_aktiv_effekt
+            friendly_name: 'ECL 110 Aktiv effekt'
+            value_template: "{{(((235 * (states('sensor.ecl_110_desired_room_temperature_s2')|float - states('sensor.ecl_110_outside_temperature_s1')|float)) / 2.5) / 1000) | round(2)}}"
+            unit_of_measurement: "kW"
+            device_class: power
+
+        ecl110_aktiv_effekt_kw:
+            unique_id: ecl110_aktiv_effekt_kw
+            friendly_name: 'ECL 110 Aktiv effekt (kW)'
+            value_template: "{{ ((((242) * (states('sensor.ecl_110_desired_room_temperature_s2')|float - states('sensor.ecl_110_outside_temperature_s1')|float)) / (states('sensor.ecl_110_desired_flow_temperature_s3')|float + states('sensor.ecl_110_flow_temperature_s3')|float)) / 1000) | round(2)}}"
+            unit_of_measurement: "kW"
+            device_class: power
+        
+        ecl110_framledningstemperatur:
+            unique_id: ecl110_framledningstemperatur
+            friendly_name: 'ECL 110 Framledningstemperatur'
+            value_template: "{{ states('sensor.inomhustemperatur_medelvarde') | float + (states('sensor.ecl_110_outside_temperature_s1') | float - 0) * states('sensor.linje_2175_ecl_110_kurvlutning') | float - states('sensor.linje_2176_ecl_110_forskjutning') | float }}"
+            unit_of_measurement: "°C"
+            device_class: temperature
+
+        ecl110_justerad_framledningstemperatur_3182:
+            unique_id: ecl110_justerad_framledningstemperatur_3182
+            friendly_name: 'ECL 110 Justerad framledningstemperatur 3182'
+            value_template: "{{ states('sensor.hotwater_t1_temperature') | float + (states('sensor.ecl_110_outside_temperature_s1') | float - 0) * states('sensor.linje_3182_ecl_110_fost_max_begransning_av_max_rumstemp') | float }}"
+            unit_of_measurement: "°C"
+            device_class: temperature
+
+        ecl110_justerad_framledningstemperatur_3183:
+            unique_id: ecl110_justerad_framledningstemperatur_3183
+            friendly_name: 'ECL 110 Justerad framledningstemperatur 3183'
+            value_template: "{{ states('sensor.hotwater_t1_temperature') | float + (states('sensor.ecl_110_outside_temperature_s1') | float - 0) * states('sensor.linje_3183_ecl_110_forst_min_begransning_av_min_rumstemp') | float }}"
+            unit_of_measurement: "°C"
+            device_class: temperature
+
+        # simulerad_pt1000_ohm_till_ecl:
+        #     unique_id: simulerad_pt1000_ohm_till_ecl
+        #     friendly_name: 'Simulerad PT1000 ohm till ECL'
+        #     value_template: >
+        #       {% set t = states('sensor.ecl_110_desired_room_temperature_s2') | float(20) %}
+        #       {{ (1000 + 3.85 * t) | round(2) }}
+        #     unit_of_measurement: "Ω"            

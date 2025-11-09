@@ -1,0 +1,54 @@
+# ApexCharts Card Configuration for Vattenförbrukning
+
+type: custom:apexcharts-card
+experimental:
+  color_threshold: true
+  brush: true
+header:
+  show: true
+  title: Vattenförbrukning
+  show_states: true
+  colorize_states: false
+apex_config:
+  legend:
+    show: true
+    floating: true
+  grid:
+    strokeDashArray: 0
+    borderColor: rgb(52,52,52)
+  xaxis:
+    axisBorder:
+      show: false
+      color: rgb(52,52,52)
+    tickAmount: 1
+    axisTicks:
+      show: false
+    labels:
+      style:
+        colors: rgb(128,128,128)
+  yaxis:
+    decimalsInFloat: 0
+    min: 0
+    tickAmount: 5
+    labels:
+      style:
+        colors: rgb(128,128,128)
+all_series_config:
+  type: area
+  curve: smooth
+  stroke_width: 0.5
+  group_by:
+    func: avg
+    duration: 5min
+  color_threshold:
+    - value: 0
+      color: rgb(76,153,0)
+      opacity: 0.2
+    - value: 1000
+      color: rgb(76,153,0)
+      opacity: 0.2
+series:
+  - entity: sensor.coldwater_flow
+    name: Fjärrvärmeförbrukning (m3/h)
+    color: rgb(76,153,0)
+    float_precision: 2

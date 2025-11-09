@@ -1,0 +1,150 @@
+skriv_2175:
+  alias: Skriv 2175 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11174
+      slave: 5
+      value: '{{ (states(''input_number.linje_2175'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 2175 från input_number
+skriv_2176_fran_input_number:
+  alias: Skriv 2176 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11175
+      slave: 5
+      value: "{% set val = states('input_number.linje_2176') | int %} {% if val <
+        0 %}\n  {{ 65536 + val }}\n{% else %}\n  {{ val }}\n{% endif %}\n"
+    action: modbus.write_register
+  description: Skriv 2176 från input_number
+skriv_3015_fran_input_number:
+  alias: Skriv 3015 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11014
+      slave: 5
+      value: "{% set val = states('input_number.linje_3015') | int %} {% if val <
+        0 %}\n  {{ 65536 + val }}\n{% else %}\n  {{ val }}\n{% endif %}\n"
+    action: modbus.write_register
+  description: Skriv 3015 från input_number
+skriv_3182_fran_input_number:
+  alias: Skriv 3182 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11181
+      slave: 5
+      value: '{{ (states(''input_number.linje_3182'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 3182 från input_number
+skriv_3184_fran_input_number:
+  alias: Skriv 3183 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11182
+      slave: 5
+      value: '{{ (states(''input_number.linje_3183'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 3183 från input_number
+skriv_4035_fran_input_number:
+  alias: Skriv 4035 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11034
+      slave: 5
+      value: '{{ (states(''input_number.linje_4035'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 4035 från input_number
+linje_2175_decrease_slope_2:
+  alias: Linje 2175 decrease slope
+  sequence:
+  - data:
+      hub: modbus_hub
+      unit: 5
+      address: 11174
+      value: '{{ (states(''input_number.linje_2175_kurvlutning'') | float - 0.1) |
+        round(1) }}'
+    action: modbus.write_register
+  - data:
+      entity_id: input_number.linje_2175
+      value: '{{ (states(''sensor.linje_2175_ecl_110_kurvlutning'') | float - 0.1)
+        | round(1) }}'
+    action: input_number.set_value
+  description: ''
+skriv_4036_fran_input_number:
+  alias: Skriv 4036 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11035
+      slave: 5
+      value: '{{ (states(''input_number.linje_4036'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 4036 från input_number
+skriv_4037_fran_input_number:
+  alias: Skriv 4037 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11036
+      slave: 5
+      value: '{{ (states(''input_number.linje_4037'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 4037 från input_number
+skriv_5013_fran_input_number:
+  alias: Skriv 5013 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11012
+      slave: 5
+      value: '{{ (states(''input_number.linje_5013'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 5013 från input_number
+skriv_5014_fran_input_number:
+  alias: Skriv 5014 från input_number
+  sequence:
+  - data:
+      hub: modbus_hub
+      address: 11013
+      slave: 5
+      value: '{{ (states(''input_number.linje_5014'') | float * 10) | int }}'
+    action: modbus.write_register
+  description: Skriv 5014 från input_number
+
+skriv_inomhustemperaturmedelvarde_till_s2:
+  alias: Skriv inomhustemperaturmedelvärde till S2
+  mode: single
+  sequence:
+  - variables:
+      val: '{{ states(''sensor.inomhustemperatur_medelvarde'') | float }}'
+      modbus_val: "{% set v = states('sensor.inomhustemperatur_medelvarde') | float
+        %} {% if v < 0 %}\n  {{ 65536 + (v * 100) | int }}\n{% else %}\n  {{ (v *
+        100) | int }}\n{% endif %}\n"
+  - data:
+      name: S2-modbus
+      message: Skickar {{ modbus_val }} ({{ val }} °C) till adress 11201
+    action: logbook.log
+  - data:
+      hub: modbus_hub
+      address: 11201
+      slave: 5
+      value: '{{ modbus_val }}'
+    action: modbus.write_register
+  description: 'Inhomhustemperatur medelvärde till ECL110 S2
+
+    Modbus 11201'
+  icon: mdi:home-thermometer-outline
+simulera_pt1000_till_ecl110_s2:
+  alias: Simulera PT1000 till ECL110 S2
+  sequence:
+  - data:
+      temp: '{{ states(''sensor.ecl_110_desired_room_temperature_s2'') | float(20)
+        }}'
+    action: rest_command.set_pt1000_temperature_S2
+  description: ''

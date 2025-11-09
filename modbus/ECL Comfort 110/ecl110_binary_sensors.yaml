@@ -1,0 +1,30 @@
+# /config/modbus/ECL Comfort 110/ecl110_binary_sensors.yaml
+# client.read_holding_registers
+    # binary_sensors:
+# Linje
+      - name: "ECL 110 Pump"
+        slave: 5
+        address: 4001
+        input_type: holding
+        scan_interval: 30
+
+# Linje        
+      - name: "ECL 110 Valve opening"
+        slave: 5
+        address: 4100
+        input_type: holding
+        scan_interval: 30
+
+# Linje
+      - name: "ECL 110 Valve closing"
+        slave: 5
+        address: 4101
+        input_type: holding
+        scan_interval: 30
+
+# Linje 4085
+      - name: "Linje 4085 ECL 110 Priority (priority for return temp. limitation)"
+        address: 11084
+        slave: 5
+        input_type: holding
+        scan_interval: 30

@@ -1,0 +1,327 @@
+# /config/modbus/ECL Comfort 110/ecl110_switches.yaml
+# switches:
+# Control
+# Linje
+      - name: "ECL 110 Pump switch"
+        scan_interval: 30
+        address: 4001
+        slave: 5
+        command_on: 1
+        command_off: 0
+        verify:
+          delay: 1
+          state_on: 1
+          state_off: 0
+
+# Linje          
+      - name: "ECL 110 Mode Manual"
+        scan_interval: 30
+        address: 4200
+        slave: 5
+        command_on: 0
+        command_off: 1
+        verify:
+            delay: 1
+            state_on: 0
+            state_off: 1
+
+# Linje        
+      - name: "ECL 110 Mode Auto"
+        scan_interval: 30
+        address: 4200
+        slave: 5
+        command_on: 1
+        command_off: 4
+        verify:
+            delay: 1
+            state_on: 1
+            state_off: 4
+
+# Linje        
+      - name: "ECL 110 Mode Comfort"
+        scan_interval: 30
+        address: 4200
+        slave: 5
+        command_on: 2
+        command_off: 1
+        verify:
+            delay: 1
+            state_on: 2
+            state_off: 1
+
+# Linje        
+      - name: "ECL 110 Mode Setback"
+        scan_interval: 30
+        address: 4200
+        slave: 5
+        command_on: 3
+        command_off: 1
+        verify:
+            delay: 1
+            state_on: 3
+            state_off: 1
+
+# Linje        
+      - name: "ECL 110 Mode Standby"
+        scan_interval: 30
+        address: 4200
+        slave: 5
+        command_on: 4
+        command_off: 1
+        verify:
+            delay: 1
+            state_on: 4
+            state_off: 1
+
+# Linje
+      - name: "ECL 110 Actual Mode"
+        scan_interval: 30
+        address: 4210
+        slave: 5
+    #     command_on: 5
+    #     command_off: 1
+    #     verify:
+    #         delay: 1
+    #         state_on: 4
+    #         state_off: 1
+
+# Linje 5012 Boost
+      - name: "Linje 5012 ECL 110 Boost"
+        scan_interval: 30
+        address: 11011
+        slave: 5
+    #     command_on: 4
+    #     command_off: 1
+    #     verify:
+    #         delay: 1
+    #         state_on: 4
+    #         state_off: 1    
+    
+
+# Weekdays
+# Monday Start1
+      - name: "ECL 110 Monday Start1"
+        unique_id: ECL110_Monday_Start1
+        address: 1109
+        slave: 5
+#        input_type: holding
+        scan_interval: 30
+
+# Monday Stop1
+      - name: "ECL 110 Monday Stop1"
+        unique_id: ECL110_Monday_Stop1
+        address: 1110
+        slave: 5
+#        input_type: holding
+        scan_interval: 30
+
+# Monday Start2
+      - name: "ECL 110 Monday Start2"
+        unique_id: ECL110_Monday_Start2
+        slave: 5
+        address: 1111
+#        input_type: holding
+        scan_interval: 30
+
+# Monday Stop2
+      - name: "ECL 110 Monday Stop2"
+        unique_id: ECL110_Monday_Stop2
+        slave: 5
+        address: 1112
+#        input_type: holding
+        scan_interval: 30
+
+# Tuesday Start1
+      - name: "ECL 110 Tuesday Start1"
+        unique_id: ECL110_Tuesday_Start1
+        slave: 5
+        address: 1119
+#        input_type: holding
+        scan_interval: 30
+
+# Tuesday Stop1
+      - name: "ECL 110 Tuesday Stop1"
+        unique_id: ECL110_Tuesday_Stop1
+        slave: 5
+        address: 1120
+#        input_type: holding
+        scan_interval: 30
+
+# Tuesday Start2
+      - name: "ECL 110 Tuesday Start2"
+        unique_id: ECL110_Tuesday_Start2
+        slave: 5
+        address: 1121
+#        input_type: holding
+        scan_interval: 30
+
+# Tuesday Stop2
+      - name: "ECL 110 Tuesday Stop2"
+        unique_id: ECL110_Tuesday_Stop2
+        slave: 5
+        address: 1122
+#        input_type: holding
+        scan_interval: 30
+
+# Wednesday Start1
+      - name: "ECL 110 Wednesday Start1"
+        unique_id: ECL110_Wednesday_Start1
+        slave: 5
+        address: 1129
+#        input_type: holding
+        scan_interval: 30
+
+# Wednesday Stop1
+      - name: "ECL 110 Wednesday Stop1"
+        unique_id: ECL110_Wednesday_Stop1
+        slave: 5
+        address: 1130
+#        input_type: holding
+        scan_interval: 30
+
+# Wednesday Start2
+      - name: "ECL 110 Wednesday Start2"
+        unique_id: ECL110_Wednesday_Start2
+        slave: 5
+        address: 1131
+#        input_type: holding
+        scan_interval: 30
+
+# Wednesday Stop2
+      - name: "ECL 110 Wednesday Stop2"
+        unique_id: ECL110_Wednesday_Stop2
+        slave: 5
+        address: 1132
+#        input_type: holding
+        scan_interval: 30
+
+# Thursday Start1
+      - name: "ECL 110 Thursday Start1"
+        unique_id: ECL110_Thursday_Start1
+        slave: 5
+        address: 1139
+#        input_type: holding
+        scan_interval: 30
+
+# Thursday Stop1
+      - name: "ECL 110 Thursday Stop1"
+        unique_id: ECL110_Thursday_Stop1
+        slave: 5
+        address: 1140
+#        input_type: holding
+        scan_interval: 30
+
+# Thursday Start2
+      - name: "ECL 110 Thursday Start2"
+        unique_id: ECL110_Thursday_Start2
+        slave: 5
+        address: 1141
+#        input_type: holding
+        scan_interval: 30
+
+# Thursday Stop2
+      - name: "ECL 110 Thursday Stop2"
+        unique_id: ECL110_Thursday_Stop2
+        slave: 5
+        address: 1142
+#        input_type: holding
+        scan_interval: 30
+
+# Friday Start1
+      - name: "ECL 110 Friday Start1"
+        unique_id: ECL110_Friday_Start1
+        slave: 5
+        address: 1149
+#        input_type: holding
+        scan_interval: 30
+
+# Friday Stop1
+      - name: "ECL 110 Friday Stop1"
+        unique_id: ECL110_Friday_Stop1
+        slave: 5
+        address: 1150
+#        input_type: holding
+        scan_interval: 30
+
+# Friday Start2
+      - name: "ECL 110 Friday Start2"
+        unique_id: ECL110_Friday_Start2
+        slave: 5
+        address: 1151
+#        input_type: holding
+        scan_interval: 30
+
+# Friday Stop2
+      - name: "ECL 110 Friday Stop2"
+        unique_id: ECL110_Friday_Stop2
+        slave: 5
+        address: 1152
+#        input_type: holding
+        scan_interval: 30
+
+# Saturday Start1
+      - name: "ECL 110 Saturday Start1"
+        unique_id: ECL110_Saturday_Start1
+        slave: 5
+        address: 1159
+#        input_type: holding
+        scan_interval: 30
+
+# Saturday Stop1
+      - name: "ECL 110 Saturday Stop1"
+        unique_id: ECL110_Saturday_Stop1
+        slave: 5
+        address: 1160
+#        input_type: holding
+        scan_interval: 30
+
+# Saturday Start2
+      - name: "ECL 110 Saturday Start2"
+        unique_id: ECL110_Saturday_Start2
+        slave: 5
+        address: 1161
+#        input_type: holding
+        scan_interval: 30
+
+# Saturday Stop2
+      - name: "ECL 110 Saturday Stop2"
+        unique_id: ECL110_Saturday_Stop2
+        slave: 5
+        address: 1162
+#        input_type: holding
+        scan_interval: 30
+
+# Sunday Start1
+      - name: "ECL 110 Sunday Start1"
+        unique_id: ECL110_Sunday_Start1
+        slave: 5
+        address: 1169
+#        input_type: holding
+        scan_interval: 30
+
+# Sunday Stop1
+      - name: "ECL 110 Sunday Stop1"
+        unique_id: ECL110_Sunday_Stop1
+        slave: 5
+        address: 1170
+#        input_type: holding
+        scan_interval: 30
+
+# Sunday Start2
+      - name: "ECL 110 Sunday Start2"
+        unique_id: ECL110_Sunday_Start2
+        slave: 5
+        address: 1171
+#        input_type: holding
+        scan_interval: 30
+
+# Sunday Stop2
+      - name: "ECL 110 Sunday Stop2"
+        unique_id: ECL110_Sunday_Stop2
+        slave: 5
+        address: 1172
+#        input_type: holding
+        scan_interval: 30
+
+
+# End of /config/modbus/ECL Comfort 110/ecl110_switches.yaml

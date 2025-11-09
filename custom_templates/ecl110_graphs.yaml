@@ -1,0 +1,77 @@
+sensors:
+  ecl_110_beraknad_framledning:
+    unique_id: ecl_110_beraknad_framledning
+    friendly_name: "ECL 110 beräknad framledning"
+    unit_of_measurement: "°C"
+    value_template: >
+      {% set slope = states('input_number.linje_2175') | float(1.2) %}
+      {% set displace = states('input_number.linje_2176') | float(0) %}
+      {% set knee_point = states('input_number.linje_7162') | float(40) %}
+      {% set temp_min = states('input_number.linje_2177') | float(20) %}
+      {% set temp_max = states('input_number.linje_2178') | float(80) %}
+      {% set outdoor = states('sensor.ecl_110_outside_temperature_s1') | float(0) %}
+      {% set temp_flow = (slope * (knee_point - outdoor) + displace) %}
+      {% set temp_flow = [temp_flow, temp_min] | max %}
+      {% set temp_flow = [temp_flow, temp_max] | min %}
+      {{ temp_flow | round(1) }}
+
+  ecl_110_framledning_utan_forskjutning:
+    unique_id: ecl_110_framledning_utan_forskjutning
+    friendly_name: "ECL 110 framledning utan förskjutning"
+    unit_of_measurement: "°C"
+    value_template: >
+      {% set slope = states('input_number.linje_2175') | float(1.2) %}
+      {% set knee_point = states('input_number.linje_7162') | float(40) %}
+      {% set temp_min = states('input_number.linje_2177') | float(20) %}
+      {% set temp_max = states('input_number.linje_2178') | float(80) %}
+      {% set outdoor = states('sensor.ecl_110_outside_temperature_s1') | float(0) %}
+      {% set temp_flow = slope * (knee_point - outdoor) %}
+      {% set temp_flow = [temp_flow, temp_min] | max %}
+      {% set temp_flow = [temp_flow, temp_max] | min %}
+      {{ temp_flow | round(1) }}
+
+  ecl_110_framledning_med_boost:
+    unique_id: ecl_110_framledning_med_boost
+    friendly_name: "ECL 110 framledning med boost"
+    unit_of_measurement: "°C"
+    value_template: >
+      {% set slope = states('input_number.linje_2175') | float(1.2) %}
+      {% set displace = states('input_number.linje_2176') | float(0) %}
+      {% set knee_point = states('input_number.linje_7162') | float(40) %}
+      {% set temp_min = states('input_number.linje_2177') | float(20) %}
+      {% set temp_max = states('input_number.linje_2178') | float(80) %}
+      {% set boost = states('input_number.ecl110_boost_value') | float(0) %}
+      {% set boost_active = is_state('input_boolean.ecl110_boost', 'on') %}
+      {% set outdoor = states('sensor.ecl_110_outside_temperature_s1') | float(0) %}
+      {% set temp_flow = (slope * (knee_point - outdoor) + displace) + (boost if boost_active else 0) %}
+      {% set temp_flow = [temp_flow, temp_min] | max %}
+      {% set temp_flow = [temp_flow, temp_max] | min %}
+      {{ temp_flow | round(1) }}
+
+  ecl_110_avvikelse_fran_kurva:
+    unique_id: ecl_110_avvikelse_fran_kurva
+    friendly_name: "ECL 110 avvikelse från kurva"
+    unit_of_measurement: "°C"
+    value_template: >
+      {% set calculated = states('sensor.ecl_110_beraknad_framledning') | float(0) %}
+      {% set actual = states('sensor.ecl_110_flow_temperature_s3') | float(0) %}
+      {{ (actual - calculated) | round(1) }}
+
+  ecl_110_return_avvikelse:
+    unique_id: ecl_110_return_avvikelse
+    friendly_name: "ECL 110 Avvikelse returtemp (S4)"
+    unit_of_measurement: "°C"
+    value_template: >
+      {% set actual = states('sensor.ecl_110_return_temperature_s4') | float(0) %}
+      {% set desired = states('sensor.ecl_110_desired_return_temperature_s4') | float(0) %}
+      {{ (actual - desired) | round(1) }}
+
+  ecl_110_boost_status:
+    unique_id: ecl_110_boost_status
+    friendly_name: "ECL 110 Boost aktiv"
+    value_template: >
+      {% if is_state('input_boolean.ecl110_boost', 'on') %}
+        På
+      {% else %}
+        Av
+      {% endif %}

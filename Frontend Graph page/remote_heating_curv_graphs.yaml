@@ -1,0 +1,44 @@
+# ApexCharts Card Configuration for ECL 110 Värmekurva
+
+type: custom:apexcharts-card
+header:
+  title: ECL 110 Värmekurva
+  show: true
+graph_span: 24h
+span:
+  start: day
+yaxis:
+  - id: temp
+    show: true
+    opposite: false
+    min: 10
+    max: 90
+    apex_config:
+      title:
+        text: Temperatur (°C)
+series:
+  - entity: sensor.ecl_110_beraknad_framledning
+    name: Beräknad framledning
+    type: line
+    color: orange
+    yaxis_id: temp
+  - entity: sensor.ecl_110_framledning_utan_forskjutning
+    name: Utan förskjutning
+    type: line
+    color: green
+    yaxis_id: temp
+  - entity: sensor.ecl_110_framledning_med_boost
+    name: Med boost
+    type: line
+    color: red
+    yaxis_id: temp
+  - entity: sensor.ecl_110_flow_temperature_s3
+    name: Faktisk framledning (S3)
+    type: line
+    color: blue
+    yaxis_id: temp
+  - entity: sensor.ecl_110_outside_temperature_s1
+    name: Utomhustemp (S1)
+    type: line
+    color: lightgreen
+    yaxis_id: temp

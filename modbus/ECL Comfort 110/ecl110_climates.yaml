@@ -1,0 +1,114 @@
+# /config/modbus/ECL Comfort 110/ecl110_climates.yaml
+# climates:
+# Linje
+      - name: "ECL 110"
+        unique_id: ECL110
+        slave: 5
+        address: 11179
+        scan_interval: 30
+        data_type: int16
+        max_temp: 25
+        min_temp: 2
+        target_temp_register: 11179
+        temp_step: 1
+        hvac_mode_register:
+          address: 4200
+          values:
+            state_auto: 1
+            #state_cool: 1
+            state_heat: 2
+            state_fan_only: 4
+            state_dry: 3
+            state_off: 0
+
+# Linje 2177 Temp min factory setting 10°C             
+      - name: "Linje 2177 ECL 110 Temp min"
+        unique_id: Linje2177
+        slave: 5
+        address: 11176
+        temperature_unit: C
+        scan_interval: 30
+        min_temp: 10 
+        max_temp: 150
+        target_temp_register: 11176
+        # set_temperature: 10
+        temp_step: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 2178 Temp max factory setting 90°C  
+      - name: "Linje 2178 ECL 110 Temp max"
+        unique_id: Linje2178
+        slave: 5
+        address: 11177
+        temperature_unit: C
+        scan_interval: 30
+        min_temp: 10
+        max_temp: 150
+        target_temp_register: 11177
+        # set_temperature: 78
+        temp_step: 1
+        precision: 1
+        data_type: int16
+        input_type: holding    
+
+# Linje 4030 Limit (return temp. limitation) factory setting 50°C
+      - name: "Linje 4030 ECL 110 Begränsning (Limit return temp)"
+        unique_id: Linje4030
+        slave: 5
+        address: 11029
+        temperature_unit: C
+        scan_interval: 30
+        min_temp: 10
+        max_temp: 110
+        target_temp_register: 11029
+        temp_step: 1
+        precision: 1
+        data_type: int16
+        input_type: holding  
+
+# Linje 5011 Auto-reduct (setback temp. dependent on outdoor temp.)  factory setting -15°C
+      - name: "Linje 5011 ECL 110 Auto-reduct (setback temp. dependent on outdoor temp.)"
+        unique_id: Linje5011
+        slave: 5
+        address: 11010
+        temperature_unit: C
+        scan_interval: 30
+        min_temp: -29
+        max_temp: 10
+        target_temp_register: 11010
+        temp_step: 1
+        precision: 1
+        data_type: float16
+        input_type: holding  
+        
+# Linje 5179 Cut-out (limit for heating cut-out)   factory setting 18°C
+      - name: "Linje 5179 ECL 110 Cut-out (limit for heating cut-out) "
+        unique_id: Linje5179
+        slave: 5
+        address: 11178
+        temperature_unit: C
+        scan_interval: 30
+        min_temp: 1
+        max_temp: 50
+        target_temp_register: 11178
+        temp_step: 1
+        precision: 1
+        data_type: int16
+        input_type: holding  
+
+# Linje 7162 Knee point Factory setting 40°C
+      - name: "Linje 7162 ECL 110 Brytpunkt"
+        unique_id: Linje7162
+        slave: 5
+        address: 11161
+        temperature_unit: C 
+        scan_interval: 30   
+        min_temp: 30
+        max_temp: 40
+        target_temp_register: 11161
+        temp_step: 1
+        precision: 1
+        data_type: int16
+        input_type: holding 

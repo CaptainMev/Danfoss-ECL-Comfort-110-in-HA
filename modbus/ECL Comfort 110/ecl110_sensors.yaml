@@ -1,0 +1,347 @@
+# /config/modbus/ECL Comfort 110/ecl110_sensors.yaml
+    # sensors:
+# Linje
+      - name: "ECL 110 Outside temperature (S1)"
+      # ecl_110_outside_temperature_s1
+        unique_id: ECL110_S1      
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11200
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+
+
+# Linje
+      - name: "ECL 110 Accumulated outside temperature"
+      # ecl_110_accumulated_outside_temperature
+        unique_id: ECL110_S1_accumulated       
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11099
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+
+# Linje        
+      - name: "ECL 110 Desired room temperature (S2)"
+      # ecl_110_desired_room_temperature_s2
+        unique_id: ECL110_S2
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11228
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        
+# Linje
+      - name: "ECL 110 Inside room temperature (S2)"
+      # ecl_110_inside_temperature_s2
+        unique_id: ECL110_S2_inside_room_temp
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11201
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        # state_template: "{{ states('sensor.inomhustemperatur_medelvarde').state | float * 10 }}"
+        
+# Linje        
+      - name: "ECL 110 Flow temperature (S3)"
+        unique_id: ECL110_S3_flow_temp
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11202
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        
+# Linje        
+      - name: "ECL 110 Desired flow temperature (S3)"
+        unique_id: ECL110_S3_desired_flow_temp
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11229
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16 
+        
+# Linje        
+      - name: "ECL 110 Return temperature (S4)"
+        unique_id: ECL110_S4_return
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11203
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+
+# Linje        
+      - name: "ECL 110 Desired return temperature (S4)"
+        unique_id: ECL110_S4_desired_return
+        unit_of_measurement: °C
+        device_class: temperature
+        state_class: measurement
+        scan_interval: 30
+        input_type: holding
+        address: 11230
+        # count: 1
+        slave: 5
+        scale: 0.1
+        precision: 1
+        data_type: int16
+
+# Linje        
+      - name: "ECL 110 Mode"
+        unique_id: ECL110_mode
+        scan_interval: 30
+        input_type: holding
+        address: 4200
+        # count: 1
+        slave: 5
+        data_type: int16
+
+# Curve Settings
+# Linje 2175 Slope Factory setting 1.2
+      - name: "Linje 2175 ECL 110 Kurvlutning"
+      # linje_2175_ecl_110_kurvlutning
+        unique_id: Linje2175
+        slave: 5
+        address: 11174
+        scan_interval: 2
+        min_value: 0.1
+        max_value: 4.0
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 2176 Displace (parallel displacement) Factory setting 0
+      - name: "Linje 2176 ECL 110 Förskjutning"
+        unique_id: Linje2176
+        slave: 5
+        address: 11175
+        scan_interval: 30
+        min_value: -20
+        max_value: 20
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 3015 Intgr. time (time constant for room temp.) Factory setting OFF
+      - name: "Linje 3015 ECL 110 I-tid (Tidskonstant rumstemp)"
+        unique_id: Linje3015
+        slave: 5
+        address: 11014
+        unit_of_measurement: s
+        scan_interval: 30
+        min_value: -20
+        max_value: 20
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 3182 Gain - max. (room temp. limitation, max.) Factory setting -4.0
+      - name: "Linje 3182 ECL 110 Föst max (begränsning av max rumstemp)"
+        unique_id: Linje3182
+        slave: 5
+        address: 11181
+        unit_of_measurement: °C
+        scan_interval: 30
+        min_value: -9.9
+        max_value: 0.0
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 3183 Gain - min. (room temp. limitation, min.) Factory setting 0.0
+      - name: "Linje 3183 ECL 110 Först min (begränsning av min rumstemp)"
+        unique_id: Linje3183
+        slave: 5
+        address: 11182
+        unit_of_measurement: °C
+        scan_interval: 30
+        min_value: 0.0
+        max_value: 9.9
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 4035 Gain - max. (return temp. limitation - max. influence) Factory setting -2.0
+      - name: "Linje 4035 ECL 110 Begränsning (Limit max temp)"
+        unique_id: Linje4035
+        slave: 5
+        address: 11034
+        unit_of_measurement: °C
+        scan_interval: 30
+        min_value: -9.9
+        max_value: 9.9
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 4036 Gain - min. (return temp. limitation - min. influence) Factory setting 0.0
+      - name: "Linje 4036 ECL 110 Begränsning (Limit min temp)"
+        unique_id: Linje4036
+        slave: 5
+        address: 11035
+        unit_of_measurement: °C
+        scan_interval: 30
+        min_value: -9.9
+        max_value: 9.9
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 4037 Intgr. time (time constant for return temp. limitation) Factory setting 25s
+      - name: "Linje 4037 ECL 110 I-ted (I-time return temp)"
+        unique_id: Linje4037
+        slave: 5
+        address: 11036
+        unit_of_measurement: s
+        scan_interval: 30
+        min_value: 1
+        max_value: 50
+        scale: 0.1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 5012 Boost Factory setting OFF
+      - name: "Linje 5012 ECL 110 Boost"
+        unique_id: Linje5012
+        slave: 5
+        address: 11011
+        # unit_of_measurement: %
+        scan_interval: 30
+        min_value: 1
+        max_value: 99
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 5013 Ramp (reference ramping) Factory setting OFF
+      - name: "Linje 5013 ECL 110 Ramp"
+        unique_id: Linje5013
+        slave: 5
+        address: 11012
+        unit_of_measurement: min
+        scan_interval: 30
+        min_value: 1
+        max_value: 99
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 5014 Optimizer (optimizing time constant) Factory setting OFF
+      - name: "Linje 5014 ECL 110 Optimering"
+        unique_id: Linje5014
+        slave: 5
+        address: 11013
+        scan_interval: 30
+        min_value: 10
+        max_value: 59
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 6174 Motor protection OFF
+      - name: "Linje 6174 ECL 110 Motorskydd"
+        unique_id: Linje6174
+        slave: 5
+        address: 11173
+        unit_of_measurement: min
+        scan_interval: 30
+        min_value: 0
+        max_value: 250
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+
+# Linje 6184 P-band Factory setting OFF
+      - name: "Linje 6184 ECL 110 P-Band"
+        unique_id: Linje6184
+        slave: 5
+        address: 11183
+        unit_of_measurement: K
+        scan_interval: 30
+        min_value: 1
+        max_value: 250
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 6185 I-Tid Factory setting 30 s
+      - name: "Linje 6185 ECL 110 I-Tid"
+        unique_id: Linje6185
+        slave: 5
+        address: 11184
+        unit_of_measurement: s
+        scan_interval: 30
+        min_value: 1
+        max_value: 250
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# Linje 6186 Motor-Tid Factory setting 35 s
+      - name: "Linje 6186 ECL 110 Motor-Tid"
+        unique_id: Linje6186
+        slave: 5
+        address: 11185
+        unit_of_measurement: s
+        scan_interval: 30
+        min_value: 5
+        max_value: 250
+        scale: 1
+        precision: 1
+        data_type: int16
+        input_type: holding
+        
+# End of /config/modbus/ECL Comfort 110/ecl110_sensors.yaml

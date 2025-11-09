@@ -1,0 +1,67 @@
+# ApexCharts Card Configuration for ECL 110 Framledningskurvor
+
+type: custom:apexcharts-card
+header:
+  title: ECL 110 Framledningskurvor
+  show: true
+graph_span: 24h
+span:
+  start: day
+  offset: "-0d"
+yaxis:
+  - id: temp
+    min: -40
+    max: 90
+    decimals: 0
+    show: true
+    opposite: false
+    apex_config:
+      tickAmount: 8
+      title:
+        text: Temperatur (°C)
+  - id: diff
+    show: true
+    opposite: true
+    decimals: 1
+    min: -40
+    max: 10
+    apex_config:
+      title:
+        text: Avvikelse (°C)
+series:
+  - entity: sensor.ecl_110_beraknad_framledning
+    name: Beräknad framledning
+    yaxis_id: temp
+    stroke_width: 2
+    curve: smooth
+    color: orange
+  - entity: sensor.ecl_110_framledning_utan_forskjutning
+    name: Utan förskjutning
+    yaxis_id: temp
+    stroke_width: 1
+    curve: smooth
+    color: grey
+  - entity: sensor.ecl_110_framledning_med_boost
+    name: Med boost
+    yaxis_id: temp
+    stroke_width: 2
+    curve: smooth
+    color: red
+  - entity: sensor.ecl_110_flow_temperature_s3
+    name: Faktisk framledning (S3)
+    yaxis_id: temp
+    stroke_width: 2
+    curve: smooth
+    color: blue
+  - entity: sensor.ecl_110_avvikelse_fran_kurva
+    name: Avvikelse från kurva
+    yaxis_id: diff
+    stroke_width: 2
+    curve: smooth
+    color: purple
+  - entity: sensor.ecl_110_outside_temperature_s1
+    name: Utomhustemperatur (S1)
+    yaxis_id: temp
+    stroke_width: 1
+    curve: stepline
+    color: green

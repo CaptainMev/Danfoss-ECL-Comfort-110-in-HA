@@ -1,0 +1,22 @@
+
+#----------MODBUS / ECL110----------#
+modbus: !include /config/modbus/ECL Comfort 110/ecl110.yaml
+
+#----------CUSTOM INPUT NUMBERS----------#
+
+# packages: !include_dir_merge_named /config/packages/
+input_number: !include /config/modbus/ECL Comfort 110/ecl110_input_number.yaml
+#   - !include_dir_merge_named /config/custom_input_number/
+
+
+#----------TEMPLATES----------#
+template: !include_dir_list /config/custom_templates/
+
+#---------- SENSORS----------#
+sensor: !include_dir_merge_list /config/custom_sensors/
+
+#---------- SCRIPT----------#
+script:
+  - !include scripts.yaml
+  - !include /config/modbus/ECL Comfort 110/ecl110_script.yaml
+

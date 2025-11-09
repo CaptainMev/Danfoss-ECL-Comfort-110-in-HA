@@ -1,0 +1,296 @@
+# # /config/modbus/ECL Comfort 110/ecl110_automation.yaml
+# automation:
+#   - alias: "Write to Modbus register 11201"
+#     trigger:
+#       - platform: time_pattern
+#         entity_id: sensor.inomhustemperatur_medelvarde
+#         minutes: "/10"
+#     action:
+#       - service: modbus.write_register
+#         data:
+#           hub: modbus_hub
+#           slave: 5
+#           address: 11201  # Byt ut med rätt register för S2
+#           value: "{{ states('sensor.inomhustemperatur_medelvarde') | int }}"
+
+
+# # -   alias:
+# # - id: "Automation 11201"
+# #   alias: Write to Modbus register 11201
+# #   description: >-
+# #     Writes the value of the Home Assistant sensor
+# #     'sensor.inomhustemperatur_medelvarde' to Modbus register 11201 and then sets
+# #     the input_number entity 'input_number.inside_temp_S2' to the same value
+# #   trigger:
+# #     - platform: state
+# #       entity_id: input_number.inside_temp_S2
+# #   action:
+# #     - service: modbus.write_register
+# #       data:
+# #         hub: modbus_hub
+# #         slave: 5
+# #         address: 11201
+# #         value: "{{ states('sensor.inomhustemperatur_medelvarde')|int | int }}"
+# #     - service: input_number.set_value
+# #       target:
+# #         entity_id: input_number.inside_temp_S2
+# #       data:
+# #         value: "{{ states('sensor.inomhustemperatur_medelvarde')|int | int }}"
+
+# /config/modbus/ECL Comfort 110/ecl110_input_number.yaml
+input_number:
+  linje_2175:
+    name: "Linje 2175 ECL 110 Kurvlutning"
+    min: 0.1
+    max: 4.0
+    step: 0.1
+    mode: box
+    initial: 1.0  # Last known value
+
+automation:
+  - id: "Automation 11174"
+    alias: Write to Modbus register 11174 from input_number
+    trigger:
+      - platform: state
+        entity_id: input_number.linje_2175
+    action:
+      - service: modbus.write_register
+        data:
+          hub: modbus_hub
+          address: 11174
+          unit: 5
+          value: "{{ states('input_number.linje_2175') | float * 10 }}"
+
+  - alias: Sync linje_2175 from ECL 110
+    trigger:
+      - platform: time_pattern
+        minutes: "/5"  # every 5 minutes
+    action:
+      - service: modbus.read_register
+        data:
+          hub: modbus_hub
+          unit: 5
+          address: 11174
+          count: 1
+      - service: input_number.set_value
+        data_template:
+          entity_id: input_number.linje_2175
+          value: "{{ (value_json.data[0] | float) / 10 }}"
+
+# # - id: "Automation 11174"
+# #   alias: Write to Modbus register 11174
+# #   description: >-
+# #     Writes the value of sensor.linje_2175_ecl_110_kurvlutning to Modbus register
+# #     11174 and then sets the input_number.linje_2175 to the same value
+# #   trigger:
+# #     - platform: state
+# #       entity_id: input_number.linje_2175
+# #   action:
+# #     - service: modbus.write_register
+# #       data:
+# #         hub: modbus_hub
+# #         slave: 5
+# #         address: 11174
+# #         value: "{{ states('sensor.linje_2175_ecl_110_kurvlutning')|int }}"
+# #     - service: input_number.set_value
+# #       target:
+# #         entity_id: input_number.linje_2175
+# #       data:
+# #         value: "{{ states('sensor.linje_2175_ecl_110_kurvlutning')|int }}"
+
+# - id: "Automation 11175"
+#   alias: Write to Modbus register 11175
+#   description: >-
+#     Writes the value of the Home Assistant sensor 'sensor.Linje2176' to Modbus
+#     register 11175 and then sets the input_number entity 'input_number.linje_2176'
+#     to the same value
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_2176
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11175
+#         value: "{{ states('input_number.linje_2176')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_2176
+#       data:
+#         value: "{{ states('sensor.Linje2176')|int }}"
+
+#   # "Writes the value of the Home Assistant sensor 'sensor.Linje3015' to Modbus register 11014 and then sets the input_number entity 'input_number.linje_3015' to the same value"
+
+# - id: "Automation 11014"
+#   alias: "Write to Modbus register 11014"
+#   description: "Automation_11014"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_3015
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11014
+#         value: "{{ states('input_number.linje_3015')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_3015
+#       data:
+#         value: "{{ states('sensor.Linje3015')|int }}"
+    
+
+#   #description: "Writes the value of Home Assistant sensor 'sensor.Linje3182' to Modbus register 11181 and then sets the input_number entity 'input_number.linje_3182' to the same value"
+# - id: "Automation 11181"
+#   alias: "Write to Modbus register 11181"
+#   description: "Automation_11181"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_3182
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11181
+#         value: "{{ states('input_number.linje_3182')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_3182
+#       data:
+#         value: "{{ states('sensor.Linje3182')|int }}"
+
+# - id: "Automation 11182"
+#   alias: "Write to Modbus register 11182"
+#   description: "Automation_11182"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_3183
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11182
+#         value: "{{ states('input_number.linje_3183')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_3183
+#       data:
+#         value: "{{ states('sensor.Linje3183')|int }}"
+
+# - id: "Automation 11034"
+#   alias: "Write to Modbus register 11034"
+#   description: "Automation_11034"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_4035
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11034
+#         value: "{{ states('input_number.linje_4035')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_4035
+#       data:
+#         value: "{{ states('sensor.Linje4035')|int }}"
+
+# - id: "Automation 11035"
+#   alias: "Write to Modbus register 11035"
+#   description: "Automation_11035"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_4036
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11035
+#         value: "{{ states('input_number.linje_4036')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_4036
+#       data:
+#         value: "{{ states('sensor.Linje4036')|int }}"
+
+# - id: "Automation 11036"
+#   alias: "Write to Modbus register 11036"
+#   description: "Automation_11036"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_4037
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11036
+#         value: "{{ states('input_number.linje_4037')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_4037
+#       data:
+#         value: "{{ states('sensor.Linje4037')|int }}"
+
+# - id: "Automation 11011"
+#   alias: "Write to Modbus register 11011"
+#   description: "Automation_11011"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_5012
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11011
+#         value: "{{ states('input_number.linje_5012')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_5012
+#       data:
+#         value: "{{ states('sensor.Linje5012')|int }}"
+
+# - id: "Automation 11012"
+#   alias: "Write to Modbus register 11012"
+#   description: "Automation_11012"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_5013
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11012
+#         value: "{{ states('input_number.linje_5013')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_5013
+#       data:
+#         value: "{{ states('sensor.Linje5013')|int }}"
+
+# - id: "Automation 11013"
+#   alias: "Write to Modbus register 11013"
+#   description: "Automation_11013"
+#   trigger:
+#     - platform: state
+#       entity_id: input_number.linje_5014
+#   action:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         slave: 5
+#         address: 11013
+#         value: "{{ states('input_number.linje_5014')|int }}"
+#     - service: input_number.set_value
+#       target:
+#         entity_id: input_number.linje_5014
+#       data:
+#         value: "{{ states('sensor.Linje5014')|int }}"

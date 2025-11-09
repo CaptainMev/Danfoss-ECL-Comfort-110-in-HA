@@ -1,0 +1,23 @@
+
+# /Config/modbus/ECL Comfort 110/ecl110.yaml
+  - name: "modbus_hub"
+    type: serial
+    method: rtu
+    #port: /dev/ttyUSB3
+    port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AQ03GXR8-if00-port0
+    baudrate: 19200
+    # slave: 5
+    stopbits: 1
+    bytesize: 8
+    parity: E
+
+    binary_sensors: !include /config/modbus/ECL Comfort 110/ecl110_binary_sensors.yaml
+    sensors: !include /config/modbus/ECL Comfort 110/ecl110_sensors.yaml
+    climates: !include /config/modbus/ECL Comfort 110/ecl110_climates.yaml
+    switches: !include /config/modbus/ECL Comfort 110/ecl110_switches.yaml
+    # scripts: !include /config/modbus/ECL Comfort 110/ecl110_script.yaml    
+    # service_ecl110: !include /config/modbus/ECL Comfort 110/ecl110_service.yaml
+    # button: !include /config/modbus/ECL Comfort 110/ecl110_button.yaml
+
+    # automation: !include /config/modbus/ECL Comfort 110/ecl110_automation.yaml
+

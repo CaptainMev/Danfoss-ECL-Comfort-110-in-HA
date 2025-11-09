@@ -1,0 +1,34 @@
+# ApexCharts Card Configuration for Fjärrvärme Statistik
+
+type: custom:plotly-graph
+view_layout:
+  grid-area: graph
+entities:
+  - entity: sensor.hotwater_current_heating_capacity
+    name: Fjärrvärme (kW)
+    type: bar
+    line:
+      color: red
+    yaxis: "y"
+  - entity: sensor.ecl_110_outside_temperature_s1
+    name: Utomhustemp (°C)
+    type: line
+    line:
+      color: blue
+    yaxis: y2
+  - entity: sensor.inomhustemperatur_medelvarde
+    name: Inomhustemp (°C)
+    type: line
+    line:
+      color: orange
+    yaxis: y2
+hours_to_show: 24
+refresh_interval: 60
+layout:
+  yaxis:
+    title: Fjärrvärme (kW)
+  yaxis2:
+    title: Temperatur (°C)
+    overlaying: "y"
+    side: right
+default_time_range: 24h

@@ -1,0 +1,147 @@
+# /config/modbus/ECL Comfort 110/ecl110_service.yaml
+# service: modbus.write_register
+# data:
+#   hub: modbus_hub
+#   address: 11174
+#   slave: 5
+#   value: 8
+
+# Linje 2175 Slope Factory setting 1.2
+# write_to_modbus_register_11174:
+
+    # service: modbus.write_register
+    # name: write_to_modbus_register_11174
+    # data:
+    #   hub: modbus_hub
+    #   slave: 5
+    #   address: 11174
+    #   value: "{{ states('input_number.linje_2175') }}"
+
+# # Linje 2176 Displace (parallel displacement) Factory setting 0
+# write_to_modbus_register_11175:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11175
+#       value: "{{ states('input_number.linje_2176') }}"
+
+# # Linje 3015 Intgr. time (time constant for room temp.) Factory setting OFF      
+# write_to_modbus_register_11014:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11014
+#       value: "{{ states('input_number.linje_3015') }}"
+
+# # Linje 3182 Gain - max. (room temp. limitation, max.) Factory setting -4.0
+# write_to_modbus_register_11181:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11181
+#       value: "{{ states('input_number.linje_3182') }}"
+
+# # Linje 3183 Gain - min. (room temp. limitation, min.) Factory setting 0.0
+# write_to_modbus_register_11182:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11182
+#       value: "{{ states('input_number.linje_3183') }}"
+      
+# # Linje 4035 Gain - max. (return temp. limitation - max. influence) Factory setting -2.0
+# write_to_modbus_register_11034:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11034
+#       value: "{{ states('input_number.linje_4035') }}"
+
+# # Linje 4036 Gain - min. (return temp. limitation - min. influence) Factory setting 0.0
+# write_to_modbus_register_11035:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11035
+#       value: "{{ states('input_number.linje_4036') }}"
+
+# # Linje 4037 Intgr. time (time constant for return temp. limitation) Factory setting 25s
+# write_to_modbus_register_11036:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11036
+#       value: "{{ states('input_number.linje_4037') }}"
+
+# # Linje 5012 Boost Factory setting OFF
+# write_to_modbus_register_11011:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11011
+#       value: "{{ states('input_number.linje_5012') }}"
+
+# # Linje 5013 Ramp (reference ramping) Factory setting OFF
+# write_to_modbus_register_11012:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11012
+#       value: "{{ states('input_number.linje_5013') }}"
+
+# # Linje 5014 Optimizer (optimizing time constant) Factory setting OFF
+# write_to_modbus_register_11013:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11013
+#       value: "{{ states('input_number.linje_5014') }}"
+
+# # Linje 6174 Motor protection OFF
+# write_to_modbus_register_11173:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11173
+#       value: "{{ states('input_number.linje_6174') }}"
+
+# # Linje 6184 P-band Factory setting OFF
+# write_to_modbus_register_11183:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11183
+#       value: "{{ states('input_number.linje_6184') }}"
+
+# # Linje 6185 I-Tid Factory setting 30 s
+# write_to_modbus_register_11184:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11184
+#       value: "{{ states('input_number.linje_6185') }}"
+
+# # Linje 6186 Motor-Tid Factory setting 35 s
+# write_to_modbus_register_11185:
+#     service: modbus.write_register
+#     data:
+#       hub: modbus_hub
+#       slave: 5
+#       address: 11185
+#       value: "{{ states('input_number.linje_6186') }}"
+
+
+# End of /config/modbus/ECL Comfort 110/ecl110_service.yaml

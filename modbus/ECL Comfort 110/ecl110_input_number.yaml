@@ -1,0 +1,165 @@
+# /config/modbus/ECL Comfort 110/ecl110_input_number.yaml
+# input_number:
+  linje_2175:
+    name: "Linje 2175 ECL 110 Kurvlutning"
+    min: 0.1
+    max: 4.0
+    step: 0.1
+    mode: box
+    initial: 1.0  # Last know value
+    # action:
+    #   service: modbus.write_register_11174
+    # data:
+    #   hub: modbus_hub
+    #   address: 11174
+    #   slave: 5
+    #   value: "{{ states('input_number.linje_2175') }}"
+
+  linje_2176:
+    name: "Linje 2176 ECL 110 Förskjutning"
+    min: -20
+    max: 20
+    step: 1
+    mode: box
+    # action:
+    #   service: modbus.write_register_11175
+    #   data:
+    #     value: "{{ states('input_number.linje_2176') }}"
+    
+  linje_2177:
+    name: "Linje 2177 ECL 110 Temp min"
+    min: -20
+    max: 20
+    step: 1
+    mode: box
+    # action:
+    #   service: modbus.write_register_11175
+    #   data:
+    #     value: "{{ states('input_number.linje_2176') }}"
+    
+  linje_2178:
+    name: "Linje 2178 ECL 110 Temp max"
+    min: -20
+    max: 20
+    step: 1
+    mode: box
+    # action:
+    #   service: modbus.write_register_11175
+    #   data:
+    #     value: "{{ states('input_number.linje_2176') }}"    
+
+  linje_3015:
+    name: "Linje 3015 ECL 110 I-tid (Tidskonstant rumstemp)"
+    min: -20
+    max: 20
+    step: 1
+    unit_of_measurement: "s"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11014
+    #   data:
+    #     value: "{{ states('input_number.linje_3015') }}"
+
+  linje_3182:
+    name: "Linje 3182 ECL 110 Föst max (begränsning av max rumstemp)"
+    min: -9.9
+    max: 0.0
+    step: 0.1
+    unit_of_measurement: "°C"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11181
+    #   data:
+    #     value: "{{ states('input_number.linje_3182') }}"
+
+  linje_3183:
+    name: "Linje 3183 ECL 110 Först min (begränsning av min rumstemp)"
+    min: 0.0
+    max: 9.9
+    step: 0.1
+    unit_of_measurement: "°C"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11182
+    #   data:
+    #     value: "{{ states('input_number.linje_3183') }}"
+
+  linje_4035:
+    name: "Linje 4035 ECL 110 Begränsning (Limit max temp)"
+    min: -9.9
+    max: 9.9
+    step: 0.1
+    unit_of_measurement: "°C"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11034
+    #   data:
+    #     value: "{{ states('input_number.linje_4035') }}"
+        
+  linje_4036:
+    name: "Linje 4036 ECL 110 Begränsning (Limit min temp)"
+    min: -9.9
+    max: 9.9
+    step: 0.1
+    unit_of_measurement: "°C"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11035
+    #   data:
+    #     value: "{{ states('input_number.linje_4036') }}"
+        
+  linje_4037:
+    name: "Linje 4037 ECL 110 I-ted (I-time return temp)"
+    min: 1
+    max: 50
+    step: 0.1
+    unit_of_measurement: "s"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11036
+    #   data:
+    #     value: "{{ states('input_number.linje_4037') }}"
+        
+  linje_5012:
+    name: "Linje 5012 ECL 110 Boost"
+    min: 1
+    max: 99
+    step: 1
+    unit_of_measurement: "%"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11011
+    #   data:
+    #     value: "{{ states('input_number.linje_5012') }}"
+        
+  linje_5013:
+    name: "Linje 5013 ECL 110 Ramp"
+    min: 1
+    max: 99
+    step: 1
+    unit_of_measurement: "min"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11012
+    #   data:
+    #     value: "{{ states('input_number.linje_5013') }}"
+        
+  linje_5014:
+    name: "Linje 5014 ECL 110 Optimering"
+    min: 10
+    max: 59
+    step: 1
+    #unit_of_measurement: "s"
+    mode: box
+    # action:
+    #   service: modbus.write_register_11013
+    #   data:
+    #     value: "{{ states('input_number.linje_5014') }}"
+    
+  linje_7162:
+    name: "ECL 110 Knee Point"
+    min: 30
+    max: 50
+    step: 1
+    initial: 40
+    unit_of_measurement: "°C"

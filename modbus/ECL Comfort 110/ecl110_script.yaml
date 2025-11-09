@@ -1,0 +1,88 @@
+# # /config/modbus/ECL Comfort 110/ecl110_script.yaml
+
+# linje_2175_increase_slope:
+#   alias: "Linje 2175 increase slope"
+#   sequence:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         unit: 5
+#         address: 11174
+#         value: "{{ (states('input_number.linje_2175_kurvlutning') | float + 0.1) | round(1) }}"
+#     - service: input_number.set_value
+#       data:
+#         entity_id: input_number.linje_2175
+#         value: "{{ (states('sensor.linje_2175_ecl_110_kurvlutning') | float + 0.1) | round(1) }}"
+
+# linje_2175_decrease_slope:
+#   alias: "Linje 2175 decrease slope"
+#   sequence:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         unit: 5
+#         address: 11174
+#         value: "{{ (states('input_number.linje_2175_kurvlutning') | float - 0.1) | round(1) }}"
+#     - service: input_number.set_value
+#       data:
+#         entity_id: input_number.linje_2175
+#         value: "{{ (states('sensor.linje_2175_ecl_110_kurvlutning') | float - 0.1) | round(1) }}"
+
+
+
+# linje_S2_write_inside_temp:
+# #   set_temperature:
+#     alias: "Inomhustemperatur"
+#     sequence:
+#         - service: modbus.write_register
+#           data:
+#             hub: modbus_hub
+#             unit: 5
+#             address: 11201
+#             value: "{{ states('sensor.inomhustemperatur_medelvarde') | float }}"
+
+
+# skriv_s2_write_inside_temp:
+#   alias: Skriv inomhustemperaturmedelvärde till S2
+#   sequence:
+#     - service: modbus.write_register
+#       data:
+#         hub: modbus_hub
+#         address: 11201
+#         slave: 5
+#         value: >
+#           {% set val = states('sensor.inomhustemperatur_medelvarde') | float %}
+#           {% if val < 0 %}
+#             {{ 65536 + (val * 100) | int }}
+#           {% else %}
+#             {{ (val * 100) | int }}
+#           {% endif %}
+#   mode: single
+
+# alias: Skriv inomhustemperaturmedelvärde till S2
+# mode: single
+# sequence:
+#   - variables:
+#       val: "{{ states('sensor.inomhustemperatur_medelvarde') | float }}"
+#       modbus_val: >
+#         {% set v = states('sensor.inomhustemperatur_medelvarde') | float %} {%
+#         if v < 0 %}
+#           {{ 65536 + (v * 100) | int }}
+#         {% else %}
+#           {{ (v * 100) | int }}
+#         {% endif %}
+#   - data:
+#       name: S2-modbus
+#       message: Skickar {{ modbus_val }} ({{ val }} °C) till adress 11201
+#     action: logbook.log
+#   - data:
+#       hub: modbus_hub
+#       address: 11201
+#       slave: 5
+#       value: "{{ modbus_val }}"
+#     action: modbus.write_register
+# description: |-
+#   Inhomhustemperatur medelvärde till ECL110 S2
+#   Modbus 11201
+# icon: mdi:home-thermometer-outline
+            
